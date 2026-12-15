@@ -118,7 +118,7 @@ export const projectMeta = {
     metrics: { Pipeline: 'EDA → train → tune → SHAP' },
     highlights: ['Claude tool use', 'AutoML pipeline', 'SHAP explainability', 'Streamlit + HF Space'],
     githubUrl: 'https://github.com/Abdrakib/ai_datascience_agent',
-    demoUrl: 'https://ai-data-science-agent.streamlit.app/',
+    demoUrl: 'https://huggingface.co/spaces/Abdourakib/ai-data-science-agent',
     reportUrl: null,
     notebookUrl: null,
     demoImages: [],
@@ -155,6 +155,126 @@ export const projectMeta = {
     highlights: ['Live Gradio demo', 'Upload + mic', 'HuBERT', 'RAVDESS'],
     githubUrl: 'https://github.com/Abdrakib/Speech-emotion-recognition',
     demoUrl: 'https://huggingface.co/spaces/Abdourakib/Speech-emotion-demo',
+    reportUrl: null,
+    notebookUrl: null,
+    demoImages: [],
+  },
+  'pgai-voice-challenge': {
+    overview:
+      'Outbound voice harness that calls a clinic receptionist agent, role-plays a patient, and saves recordings plus transcripts so bugs in the agent are easy to find.',
+    problem:
+      'Voice agents fail in ways text tests miss: barge-in, mishearing, and dropped context only show up on a real phone call.',
+    approach:
+      'Twilio places the call and streams audio over Media Streams. A FastAPI bridge relays frames to the OpenAI Realtime API, which speaks as the patient from a scenario file.',
+    results:
+      'Each call writes a dual-channel recording, a timestamped transcript of both sides, and the scenario that drove the persona.',
+    techStack: ['Python', 'FastAPI', 'Twilio', 'OpenAI Realtime', 'WebSockets'],
+    dataset: 'Scenario JSON personas',
+    model: 'OpenAI Realtime (speech-to-speech)',
+    metrics: { Audio: 'G.711 μ-law', Capture: 'Both sides' },
+    highlights: ['Live phone calls', 'Barge-in handling', 'Transcript artifacts'],
+    githubUrl: 'https://github.com/Abdrakib/pgai-voice-challenge',
+    demoUrl: null,
+    reportUrl: null,
+    notebookUrl: null,
+    demoImages: [],
+  },
+  'legal-guardian': {
+    overview:
+      'Contract analysis tool for freelancers and small businesses. Upload a PDF and get a plain-English risk report in about 30 seconds.',
+    problem:
+      'Freelancers sign NDAs, SaaS terms, and freelance agreements without a fast way to see which clauses are risky.',
+    approach:
+      'A seven-step pipeline classifies the contract, extracts clauses, scores risk, compares them to a RAG library, and drafts negotiation language. Gemini writes the analysis; Postgres and pgvector store the clause library.',
+    results:
+      'Risk scores, missing-clause checks, and a downloadable PDF report, with legal, business, or simple reading modes.',
+    techStack: ['Python', 'FastAPI', 'Gemini', 'PostgreSQL', 'pgvector', 'Supabase', 'WeasyPrint'],
+    dataset: 'Curated NDA, freelance, SaaS, lease, and employment clauses',
+    model: 'Gemini + sentence-transformers RAG',
+    metrics: { Pipeline: '7 steps' },
+    highlights: ['Clause risk scores', 'Negotiation drafts', 'PDF report'],
+    githubUrl: 'https://github.com/Abdrakib/legal-guardian',
+    demoUrl: null,
+    reportUrl: null,
+    notebookUrl: null,
+    demoImages: [],
+  },
+  'forex-trading-bot': {
+    overview:
+      'Autonomous forex system that scans currency pairs, picks one of five strategies, and asks Claude for a BUY, SELL, or HOLD before OANDA executes.',
+    problem:
+      'A single strategy fails when the market regime changes. The bot needs to switch approach and still cap risk.',
+    approach:
+      'Every 15 minutes it checks the calendar and news, reads structure with Smart Money Concepts, routes the setup to trend, mean-reversion, breakout, SMC, or news-fade, then validates Claude’s decision against risk rules.',
+    results:
+      'Live Streamlit dashboard on a DigitalOcean server, with Telegram alerts, SQLite logs, and a feedback loop on closed trades.',
+    techStack: ['Python', 'Claude', 'OANDA', 'Streamlit', 'SQLite', 'DigitalOcean'],
+    dataset: 'Live OANDA prices and economic calendar',
+    model: 'Claude decision layer over five rule strategies',
+    metrics: { 'Open trades': 'Max 3', 'Min R:R': '1:2' },
+    highlights: ['Five strategies', 'Dynamic position size', 'Live dashboard'],
+    githubUrl: 'https://github.com/Abdrakib/forex-trading-bot',
+    demoUrl: 'http://198.199.80.67:8501',
+    reportUrl: null,
+    notebookUrl: null,
+    demoImages: [],
+  },
+  'job-agent': {
+    overview:
+      'Autonomous agent that discovers AI/ML jobs, scores them against a resume, writes tailored applications, and watches Gmail for replies.',
+    problem:
+      'Applying well means a different resume and cover letter for every role, which does not scale if you do it by hand.',
+    approach:
+      'JSearch pulls listings, Claude scores fit from 0–100, a project bank picks relevant work for the resume, and Greenhouse or Lever receives the application. Gmail classification flags interview requests.',
+    results:
+      'SQLite tracker and a Streamlit dashboard for status, follow-ups, and application history.',
+    techStack: ['Python', 'Claude', 'Streamlit', 'Gmail API', 'SQLite', 'JSearch'],
+    dataset: 'Live job listings and a personal resume',
+    model: 'Claude scoring and cover-letter passes',
+    metrics: {},
+    highlights: ['Match scoring', 'Tailored resumes', 'Inbox monitoring'],
+    githubUrl: 'https://github.com/Abdrakib/job-agent',
+    demoUrl: null,
+    reportUrl: null,
+    notebookUrl: null,
+    demoImages: [],
+  },
+  'interactive-explainer': {
+    overview:
+      'Learning tool that turns a question or a PDF into a magazine-style page with simulations, prediction questions, and a memory quiz.',
+    problem:
+      'Reading a long explanation is passive. Learners remember more when they predict an outcome and then try it.',
+    approach:
+      'Gemini picks the main concepts and a FastAPI builder assembles HTML sections: hero images, slider simulations, discovery moments, a per-section tutor, and a scored recap.',
+    results:
+      'Preview in the browser, download the page as HTML, and switch reading level and language.',
+    techStack: ['Python', 'FastAPI', 'Gemini', 'JavaScript', 'HTML'],
+    dataset: 'User question or uploaded PDF',
+    model: 'Gemini 2.5 Flash',
+    metrics: { Simulations: '8 types' },
+    highlights: ['PDF to lesson', 'Live simulations', 'Memory quiz'],
+    githubUrl: 'https://github.com/Abdrakib/interactive-explainer',
+    demoUrl: null,
+    reportUrl: null,
+    notebookUrl: null,
+    demoImages: [],
+  },
+  'ml-research-assistant': {
+    overview:
+      'Research assistant for ML engineers. Ask in plain English and it routes the question to papers, benchmarks, a model leaderboard, or the news.',
+    problem:
+      'Comparing models means jumping between ArXiv, Papers With Code, Hugging Face, and news sites.',
+    approach:
+      'A Gradio app with Qwen2.5-7B and a keyword router fires one of 17 tools, including ArXiv search, an LLM leaderboard, and a live AI news feed.',
+    results:
+      'Hosted Hugging Face Space with chat history, tool toggles, and clickable news headlines.',
+    techStack: ['Python', 'Gradio', 'Qwen', 'Hugging Face Spaces', 'ArXiv'],
+    dataset: 'ArXiv, Hugging Face model cards, news feeds',
+    model: 'Qwen2.5-7B',
+    metrics: { Tools: '17' },
+    highlights: ['ArXiv search', 'LLM leaderboard', 'Live news feed'],
+    githubUrl: 'https://github.com/Abdrakib/ml-research-assistant',
+    demoUrl: 'https://huggingface.co/spaces/Abdourakib/ml-research-assistant',
     reportUrl: null,
     notebookUrl: null,
     demoImages: [],

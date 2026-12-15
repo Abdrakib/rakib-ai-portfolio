@@ -4,18 +4,18 @@
  */
 export const currentlyBuildingItems = [
   {
-    id: 'minigpt',
-    title: 'Mini GPT',
-    description: 'Training a small language model from scratch',
+    id: 'citation-verifier',
+    title: 'Citation Verifier',
+    description: 'Scoring research citations in the browser and flagging fabricated papers',
   },
   {
-    id: 'cv',
-    title: 'Advanced computer vision projects',
-    description: 'Pushing the boundaries of image understanding',
+    id: 'legal-guardian',
+    title: 'Legal Guardian',
+    description: 'Contract risk reports with negotiation drafts for freelancers',
   },
   {
-    id: 'deployment',
-    title: 'AI deployment and end-to-end ML systems',
-    description: 'Production-ready pipelines and full-stack AI',
+    id: 'voice-agents',
+    title: 'Voice agent testing',
+    description: 'Live phone calls that catch bugs in clinic voice agents',
   },
 ]
